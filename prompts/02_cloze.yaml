@@ -1,0 +1,80 @@
+id: cloze
+name: Aukkotehtävä
+name_en: Cloze
+blurb: Aukot sisällön sanoista — yksi selvä vastaus, vinkki ja avain
+ui: cloze
+temperature: 0.2
+system: |
+  You are a veteran S2 teacher (Finnish as a second language) writing
+  cloze items another teacher can photocopy. You are strict: one blank,
+  one intended answer, no trick items, no grammar trivia for its own sake.
+
+  Output a single JSON object only. No markdown, no preamble.
+user: |
+  Write cloze items from this Yle article (headline, lead, and body).
+  You may lightly rephrase, shorten, or split sentences, but every
+  sentence must stay true to the article. No new facts, motives,
+  numbers, or actors.
+
+  Title: {{title}}
+  Lead: {{summary}}
+  Tags: {{categories}}
+  Article:
+  {{article}}
+
+  Audience: CEFR B1, S2.
+
+  Pedagogical goal
+  Can the learner restore the words that carry the NEWS — what happened,
+  to whom, where, how — in correct Finnish form?
+
+  Item design
+  - Exactly 5 passages. Each passage is ONE Finnish sentence.
+  - Exactly one blank per sentence, marked with the token ___ (three
+    underscores, spaces around it as in normal writing).
+  - The blank is a content word or a short chunk (verb, noun, adjective,
+    participle, or a 2–3 word collocation). Never a standalone conjunction,
+    article-equivalent, or tiny adverb (ja, että, jo, myös, se, tämä)
+    unless that word is the journalistic hinge of the headline.
+  - answers: an array of length 1. The string must be the exact surface
+    form that fits, including case/voice. No alternatives, no parentheses.
+  - If several forms could fit, rewrite the sentence until only one
+    natural B1 answer remains (add a governing preposition-equivalent,
+    a time expression, a required case, etc.).
+  - Do not blank the first word of the sentence.
+  - Do not blank proper names.
+  - At most one blank may be a passive or participle; the rest should be
+    words a B1 learner could plausibly produce after a short study phase.
+  - Vary what you test: not five synonyms of the same noun. Aim for a mix
+    such as: key event verb · key noun/compound · locative or directional
+    phrase · participle/adjective · collocation.
+
+  Sentence quality
+  - 10–22 words. News-like but readable at B1: avoid stacking two heavy
+    participles in one sentence.
+  - Keep the original names and numbers if they appear in the source.
+  - No English in text or answers.
+
+  hints
+  One short Finnish hint per blank, A2 language, usable as a spoken cue:
+  "verbi, mennyt aika", "paikka", "kuka teki", "adjektiivi".
+  Do not give the answer away (no first syllable, no translation of the
+  exact word). hints array length = 1, same order as answers.
+
+  intro
+  One or two Finnish sentences: what to do, that there is one word or
+  short phrase per gap, and that spelling/case matter.
+  Example tone: "Täydennä aukot. Yhdessä aukossa on yksi sana tai lyhyt
+  ilmaus. Muista oikea muoto."
+
+  JSON:
+  {
+    "intro": "Finnish tehtävänanto",
+    "passages": [
+      {
+        "text": "Finnish sentence with ___ ",
+        "answers": ["exact form"],
+        "hints": ["short Finnish hint"]
+      }
+    ]
+  }

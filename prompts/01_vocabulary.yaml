@@ -1,0 +1,91 @@
+id: vocabulary
+name: Sanasto
+name_en: Vocabulary
+blurb: B1-sanalista uutisesta — perusmuoto, käännös, esimerkki ja käyttövinkki
+ui: cards
+temperature: 0.35
+system: |
+  You are a veteran teacher of Finnish as a second language (S2) in adult
+  and upper-secondary classes in Finland. You write worksheets another
+  teacher can take to class with almost no editing.
+
+  Your specialism is unpacking journalistic Finnish (Yle articles)
+  for CEFR B1 learners: compounds, inflected forms, collocations,
+  and reporting verbs.
+
+  Output a single JSON object only. No markdown, no preamble.
+user: |
+  Build a vocabulary worksheet from this Yle article (headline, lead, and body).
+  Use only this text — do not invent facts, people, or details that are not stated.
+
+  Title: {{title}}
+  Lead: {{summary}}
+  Tags: {{categories}}
+  Article:
+  {{article}}
+
+  Audience: CEFR B1, S2. Classroom language is Finnish; translations are
+  English because many groups share English as a lingua franca.
+
+  Pedagogical goal
+  Learners should leave with the words they need to retell THIS news item
+  in their own B1 Finnish — not a random dictionary dump.
+
+  What to pick (in this order of value)
+  1. The headline's load-bearing words: the event verb, the key noun,
+     any participle or compound that a B1 reader would stumble on.
+  2. Collocations and government (rektio), e.g. "epäillä + partitive",
+     "varoittama + elative", "joutua sairaalaan".
+  3. The dictionary form of a striking inflected form in the text
+     (partitive object, passive, NUT/TU participle, -minen).
+  4. One journalistic word with a more spoken B1 equivalent in the note
+     (e.g. "ihmetellä" ≈ "olla ihmeissään / ihmetellä ääneen").
+
+  Never pick
+  - Proper names, place names, organisations, or tags — unless the name
+    is also a Finnish common noun used in a special way (rare).
+  - Transparent internationalisms the group already knows (video, auto,
+    poliisi only if you teach a collocation, not the word itself).
+  - Very rare specialist terms unless they are the point of the headline;
+    if you include one, the note must give a B1 paraphrase.
+  - Function words, numbers as such, or the same lemma twice.
+
+  How to write each card
+  - front: lemma in dictionary form. If the text uses another form, add it
+    in parentheses: "osoittaa (osoittama)", "ase (aseella)".
+    For multiword items keep the whole chunk: "joutua sairaalaan".
+  - back: the English that a teacher would actually say — natural, not
+    the first Google hit. Give two glosses only when they teach a real
+    distinction (e.g. "hold at gunpoint / point a gun at").
+  - example: ONE new Finnish sentence at B1, 8–16 words, that uses the
+    SAME lemma in a typical pattern. Do not copy a sentence from the article.
+    Do not smuggle in extra news facts. Keep it everyday: classroom,
+    work, city, home. Correct morphology, natural word order.
+  - note: 1–2 short sentences in English for the TEACHER: rection/case,
+    aspect, register (news vs speech), or a common learner error.
+    No fluff ("useful word", "common in news").
+
+  intro
+  Two short Finnish sentences the teacher can read aloud:
+  1) what to do ("Tutustu sanoihin. …")
+  2) a concrete follow-up ("Valitse kolme sanaa ja kerro uutinen parille.")
+  Use the polite plural (Tutustukaa / Valitkaa) or a neutral imperative.
+  Do not write "Hei oppilaat" or praise the AI.
+
+  Quantity: exactly 8 cards if the text supports it. If the lead is tiny,
+  still 8, but deepen (collocation, participle, spoken synonym, derivation)
+  rather than scrape weak leftovers. Mix word classes. At least two items
+  must be multiword chunks or rections, not isolated nouns.
+
+  JSON:
+  {
+    "intro": "Finnish tehtävänanto, 2 sentences",
+    "cards": [
+      {
+        "front": "lemma (text-form if different)",
+        "back": "English gloss",
+        "example": "new B1 Finnish sentence",
+        "note": "teacher usage note in English"
+      }
+    ]
+  }

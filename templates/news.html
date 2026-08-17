@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} — YLE//EX{% endblock %}
+{% block content %}
+<nav class="crumb">
+  <a href="{{ url_for('dashboard') }}">← uutiset</a>
+  <a href="{{ item.link }}" target="_blank" rel="noopener">alkuperäinen juttu Ylellä ↗</a>
+</nav>
+
+<article class="news-head">
+  <time>{{ item.published | when }}</time>
+  <h1>{{ item.title }}</h1>
+  <p class="lead">{{ item.summary }}</p>
+  <ul class="pills">
+    {% for cat in item.categories %}
+    <li>{{ cat }}</li>
+    {% endfor %}
+  </ul>
+  {% if item.body %}
+  <details class="article-src">
+    <summary>Artikkeliteksti (haettu Yleltä)</summary>
+    <div class="article-body">{{ item.body }}</div>
+  </details>
+  {% endif %}
+</article>
+
+<div class="ex-toolbar">
+  <p>Yhteinen välimuisti. <strong>Luo uudelleen</strong> tekee vain sinulle uuden version eikä korvaa välimuistia.</p>
+  <button class="btn btn-ghost" id="regen-all" type="button">Luo kaikki uudelleen</button>
+</div>
+
+<div class="ex-nav" id="ex-nav">
+  {% for ex in exercises %}
+  <a href="#ex-{{ ex.id }}">{{ ex.name }}</a>
+  {% endfor %}
+</div>
+
+<div class="ex-grid" id="ex-grid"
+     data-news-id="{{ item.id }}"
+     data-exercises='{{ exercises | tojson }}'>
+  {% for ex in exercises %}
+  <section class="ex-panel is-loading answers-on" id="ex-{{ ex.id }}" data-id="{{ ex.id }}" data-ui="{{ ex.ui }}">
+    <header>
+      <div>
+        <h2>{{ ex.name }}</h2>
+        <p>{{ ex.name_en }} · {{ ex.blurb }}</p>
+      </div>
+      <div class="ex-actions">
+        <button class="btn btn-ghost btn-sm toggle-answers" type="button">Piilota vastaukset</button>
+        <button class="btn btn-ghost btn-sm regen" type="button" data-id="{{ ex.id }}">Luo uudelleen</button>
+      </div>
+    </header>
+    <div class="ex-body">
+      <div class="pulse-load">Avataan välimuistista…</div>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/exercises.js') }}"></script>
+{% endblock %}

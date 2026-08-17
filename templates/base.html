@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}YLE//EX{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+</head>
+<body>
+  <header class="top">
+    <a class="mark" href="{{ url_for('dashboard') }}">
+      <span class="mark-yle">YLE</span><span class="mark-slash">//</span><span class="mark-ex">EX</span>
+    </a>
+    <p class="tag">Harjoituspohjia opettajalle Ylen uutisista</p>
+    <div class="top-meta">
+      <span>Ylen RSS</span>
+      <time>{{ now.strftime("%H:%M") }}</time>
+    </div>
+  </header>
+  {% if not has_api_key %}
+  <div class="banner">Lisää <code>OPENAI_API_KEY</code> tiedostoon <code>secrets.env</code> — ilman avainta tehtäviä ei voi luoda.</div>
+  {% endif %}
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="foot">
+    Otsikot Ylen RSS-syötteestä. Artikkeliteksti haetaan Ylen sivulta
+    tehtävien laatimista varten (akateeminen proto). Linkit vievät Ylen sivulle.
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
