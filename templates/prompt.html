@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.name }} — YLE//EX{% endblock %}
+{% block content %}
+<nav class="crumb">
+  <a href="{{ url_for('dashboard') }}">← uutiset</a>
+  <a href="{{ url_for('tehtavat') }}">kaikki tyypit</a>
+</nav>
+
+<article class="prompt-head">
+  <p class="kicker">{{ doc.file }}</p>
+  <h1>{{ doc.name }}</h1>
+  <p class="lead">{{ doc.name_en }} · {{ doc.blurb }}</p>
+</article>
+
+<nav class="ex-nav">
+  {% for other in docs %}
+  <a href="{{ url_for('tehtava', exercise_id=other.id) }}" {% if other.id == doc.id %}aria-current="page"{% endif %}>{{ other.name }}</a>
+  {% endfor %}
+</nav>
+
+<section class="prompt-block">
+  <h2>System</h2>
+  <pre>{{ doc.system }}</pre>
+</section>
+<section class="prompt-block">
+  <h2>User</h2>
+  <pre>{{ doc.user }}</pre>
+</section>
+{% endblock %}

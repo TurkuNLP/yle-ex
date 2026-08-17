@@ -13,7 +13,7 @@ from rss import fetch_news
 import store
 
 INTERVAL = 60
-NEWS_LIMIT = 10
+NEWS_LIMIT = 20
 LOCK_PATH = Path(__file__).parent / "data" / "worker.lock"
 
 _started = False

@@ -54,6 +54,23 @@ def public_specs():
             "name_en": s["name_en"],
             "blurb": s["blurb"],
             "ui": s["ui"],
+            "file": Path(s["_path"]).name,
+        }
+        for s in load_prompts()
+    ]
+
+
+def prompt_docs():
+    return [
+        {
+            "id": s["id"],
+            "name": s["name"],
+            "name_en": s["name_en"],
+            "blurb": s["blurb"],
+            "ui": s["ui"],
+            "file": Path(s["_path"]).name,
+            "system": s.get("system") or "",
+            "user": s.get("user") or "",
         }
         for s in load_prompts()
     ]

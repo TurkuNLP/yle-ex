@@ -2,37 +2,41 @@
 {% block title %}YLE//EX — uutiset{% endblock %}
 {% block content %}
 <section class="hero">
-  <h1>Valitse uutinen ja luo tehtäväsarja.</h1>
-  <p>Kymmenen tuoreinta Ylen pääuutista, joille tehtävät on jo valmiina välimuistissa. Tausta-ajo hakee RSS:n ja koko artikkelin, sitten luo tehtävät ennen kuin juttu näkyy tässä.</p>
+  <p class="kicker">TurkuNLP · S2-opetusproto</p>
+  <h1>Uutinen tunnille, tehtävät valmiina.</h1>
+  <p>Ylen tuoreet pääuutiset. Tausta-ajo hakee RSS:n ja koko artikkelin, GPT-5.6 laatii neljä tehtäväsarjaa, ja juttu näkyy tässä vasta kun välimuisti on valmis.</p>
 </section>
 
 {% if rss_error %}
 <p class="banner warn">RSS ei vastannut: {{ rss_error }}</p>
 {% endif %}
 
-{% if news %}
-<div class="dash">
-  {% for item in news %}
-  <article class="story {% if loop.first %}story-lead{% endif %}">
-    <div class="story-meta">
-      <span class="idx">{{ "%02d"|format(loop.index) }}</span>
-      <time>{{ item.published | when }}</time>
-    </div>
-    <h2>{{ item.title }}</h2>
-    <p class="lead">{{ item.summary }}</p>
-    <ul class="pills">
-      {% for cat in item.categories[:4] %}
-      <li>{{ cat }}</li>
-      {% endfor %}
-    </ul>
-    <div class="story-actions">
-      <a class="btn btn-hot" href="{{ url_for('news_page', news_id=item.id) }}">Avaa tehtävät</a>
-      <a class="btn btn-ghost" href="{{ item.link }}" target="_blank" rel="noopener">Avaa Ylellä ↗</a>
-    </div>
-  </article>
-  {% endfor %}
-</div>
-{% else %}
-<p class="empty">Ei vielä valmiita tehtäviä. Tausta-ajo hakee uutiset ja luo tehtävät — virkistä sivu hetken päästä.</p>
-{% endif %}
+<section class="news">
+  <h2 class="news-label">Uutiset</h2>
+  {% if news %}
+  <div class="dash">
+    {% for item in news %}
+    <article class="story {% if loop.first %}story-lead{% endif %}">
+      <div class="story-meta">
+        <span class="idx">{{ "%02d"|format(loop.index) }}</span>
+        <time>{{ item.published | when }}</time>
+      </div>
+      <h2>{{ item.title }}</h2>
+      <p class="lead">{{ item.summary }}</p>
+      <ul class="pills">
+        {% for cat in item.categories[:4] %}
+        <li>{{ cat }}</li>
+        {% endfor %}
+      </ul>
+      <div class="story-actions">
+        <a class="btn btn-hot" href="{{ url_for('news_page', news_id=item.id) }}">Avaa tehtävät</a>
+        <a class="btn btn-ghost" href="{{ item.link }}" target="_blank" rel="noopener">Avaa Ylellä ↗</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">Ei vielä valmiita tehtäviä. Tausta-ajo hakee uutiset ja luo tehtävät — virkistä sivu hetken päästä.</p>
+  {% endif %}
+</section>
 {% endblock %}

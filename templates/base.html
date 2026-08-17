@@ -15,12 +15,16 @@
     <a class="mark" href="{{ url_for('dashboard') }}">
       <span class="mark-yle">YLE</span><span class="mark-slash">//</span><span class="mark-ex">EX</span>
     </a>
-    <p class="tag">Harjoituspohjia opettajalle Ylen uutisista</p>
-    <div class="top-meta">
-      <span>Ylen RSS</span>
-      <time>{{ now.strftime("%H:%M") }}</time>
-    </div>
+    <p class="tag">Harjoituspohjia opettajalle Ylen uutisista · proto</p>
   </header>
+  <nav class="linkbar" aria-label="Ohjeet ja lähteet">
+    <a href="{{ url_for('tehtavat') }}">Tehtävätyypit</a>
+    {% for ex in nav_exercises %}
+    <a href="{{ url_for('tehtava', exercise_id=ex.id) }}">{{ ex.name }}</a>
+    {% endfor %}
+    <a href="{{ rss_url }}" target="_blank" rel="noopener">Ylen RSS ↗</a>
+    <a href="https://yle.fi/uutiset" target="_blank" rel="noopener">Yle.fi ↗</a>
+  </nav>
   {% if not has_api_key %}
   <div class="banner">Lisää <code>OPENAI_API_KEY</code> tiedostoon <code>secrets.env</code> — ilman avainta tehtäviä ei voi luoda.</div>
   {% endif %}
@@ -28,8 +32,13 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="foot">
-    Otsikot Ylen RSS-syötteestä. Artikkeliteksti haetaan Ylen sivulta
-    tehtävien laatimista varten (akateeminen proto). Linkit vievät Ylen sivulle.
+    <p>
+      Akateeminen proto. Otsikot
+      <a href="{{ rss_url }}" target="_blank" rel="noopener">Ylen RSS-syötteestä</a>,
+      artikkeliteksti Ylen sivulta tehtävien laatimista varten.
+      <a href="{{ url_for('tehtavat') }}">Tehtävätyypit ja promptit</a>
+      ovat tiedostoina kansiossa <code>prompts/</code>.
+    </p>
   </footer>
   {% block scripts %}{% endblock %}
 </body>

@@ -37,7 +37,7 @@ def _categories(entry):
     return tags[:6]
 
 
-def fetch_news(url, limit=10, force=False):
+def fetch_news(url, limit=20, force=False):
     now = time.time()
     if not force and _cache["items"] and now - _cache["at"] < TTL_SECONDS:
         return _cache["items"][:limit]

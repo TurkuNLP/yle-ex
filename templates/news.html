@@ -3,6 +3,7 @@
 {% block content %}
 <nav class="crumb">
   <a href="{{ url_for('dashboard') }}">← uutiset</a>
+  <a href="{{ url_for('tehtavat') }}">tehtävätyypit</a>
   <a href="{{ item.link }}" target="_blank" rel="noopener">alkuperäinen juttu Ylellä ↗</a>
 </nav>
 
@@ -42,7 +43,7 @@
     <header>
       <div>
         <h2>{{ ex.name }}</h2>
-        <p>{{ ex.name_en }} · {{ ex.blurb }}</p>
+        <p>{{ ex.name_en }} · {{ ex.blurb }} · <a href="{{ url_for('tehtava', exercise_id=ex.id) }}">promptti</a></p>
       </div>
       <div class="ex-actions">
         <button class="btn btn-ghost btn-sm toggle-answers" type="button">Piilota vastaukset</button>

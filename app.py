@@ -9,7 +9,7 @@ from flask import Flask, abort, jsonify, render_template, request, session
 import store
 import worker
 from llm import cached_exercise, generate_exercise, is_ready
-from prompts_loader import get_prompt, load_prompts, public_specs
+from prompts_loader import get_prompt, load_prompts, prompt_docs, public_specs
 
 ROOT = Path(__file__).parent
 load_dotenv(ROOT / "secrets.env")
@@ -20,7 +20,7 @@ RSS_URL = os.environ.get(
     "RSS_URL",
     "https://feeds.yle.fi/uutiset/v1/majorHeadlines/YLE_UUTISET.rss",
 )
-NEWS_LIMIT = 10
+NEWS_LIMIT = 20
 
 store.init_db()
 worker.start(RSS_URL)
@@ -54,6 +54,8 @@ def inject_globals():
     return {
         "has_api_key": has_api_key(),
         "now": datetime.now(),
+        "rss_url": RSS_URL,
+        "nav_exercises": public_specs(),
     }
 
 
@@ -75,6 +77,19 @@ def news_page(news_id):
     if not item or not is_ready(item, specs):
         abort(404)
     return render_template("news.html", item=item, exercises=public_specs())
+
+
+@app.route("/tehtavat")
+def tehtavat():
+    return render_template("prompts.html", docs=prompt_docs())
+
+
+@app.route("/tehtavat/<exercise_id>")
+def tehtava(exercise_id):
+    docs = [d for d in prompt_docs() if d["id"] == exercise_id]
+    if not docs:
+        abort(404)
+    return render_template("prompt.html", doc=docs[0], docs=prompt_docs())
 
 
 @app.route("/api/news")

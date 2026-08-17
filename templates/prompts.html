@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Tehtävätyypit — YLE//EX{% endblock %}
+{% block content %}
+<nav class="crumb">
+  <a href="{{ url_for('dashboard') }}">← uutiset</a>
+</nav>
+
+<section class="hero">
+  <p class="kicker">prompts/</p>
+  <h1>Tehtävätyypit ja promptit</h1>
+  <p>Jokainen tyyppi on oma YAML-tiedostonsa. Muokkaa tiedostoa, niin seuraava tausta-ajo käyttää uutta kuvausta. Alla on se, mitä malli saa ohjeeksi.</p>
+</section>
+
+<div class="type-grid type-grid-wide">
+  {% for doc in docs %}
+  <a class="type-card" href="{{ url_for('tehtava', exercise_id=doc.id) }}">
+    <strong>{{ doc.name }}</strong>
+    <span>{{ doc.name_en }}</span>
+    <p>{{ doc.blurb }}</p>
+    <em>{{ doc.file }}</em>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
