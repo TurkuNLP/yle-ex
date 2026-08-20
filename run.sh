@@ -14,4 +14,7 @@ fi
 set -a
 . ./secrets.env
 set +a
-exec gunicorn --bind 127.0.0.1:11224 --timeout 180 --workers 2 app:app
+if [[ "${1:-}" == "--cached" ]]; then
+  export YLEEX_WORKER=0
+fi
+exec python -m gunicorn --bind 127.0.0.1:11224 --timeout 180 --workers 2 app:app

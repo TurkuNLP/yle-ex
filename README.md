@@ -31,9 +31,20 @@ chmod +x run.sh
 ./run.sh
 ```
 
-Listens on `127.0.0.1:11224`.
+Listens on `127.0.0.1:11224`. Cache only (no RSS, no new LLM calls):
 
-4. Nginx: drop `nginx/yle-ex.conf` onto the TurkuNLP host (HTTPS, `yle-ex.turkunlp.org`, certs from `rag.turkunlp.org`). Change `server_name` if the hostname differs.
+```
+./run.sh --cached
+```
+
+Or `YLEEX_WORKER=0` in `secrets.env` / the environment. **Luo uudelleen** is also disabled in that mode.
+
+4. Nginx on the TurkuNLP host: install `nginx/yle-ex.conf` and get a **separate** Let's Encrypt cert for `yle-ex.turkunlp.org` (the churchbook/rag cert will not match):
+
+```
+sudo certbot --nginx -d yle-ex.turkunlp.org
+sudo nginx -t && sudo systemctl reload nginx
+```
 
 ## Add an exercise
 

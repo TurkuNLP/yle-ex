@@ -56,6 +56,7 @@ def inject_globals():
         "now": datetime.now(),
         "rss_url": RSS_URL,
         "nav_exercises": public_specs(),
+        "cache_only": not worker.worker_enabled(),
     }
 
 
@@ -111,6 +112,10 @@ def api_exercise(news_id, exercise_id):
         force = force or bool(body.get("force"))
 
     if force and request.method == "POST":
+        if not worker.worker_enabled():
+            return jsonify(
+                {"ok": False, "error": "Välimuistitila: uusia tehtäviä ei luoda"}
+            ), 403
         try:
             payload = generate_exercise(item, spec, save=False)
         except Exception as exc:

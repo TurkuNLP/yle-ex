@@ -99,11 +99,21 @@ def loop(rss_url):
             time.sleep(delay)
 
 
+def worker_enabled():
+    return os.environ.get("YLEEX_WORKER", "1").strip().lower() not in (
+        "0",
+        "false",
+        "off",
+        "no",
+    )
+
+
 def start(rss_url):
     global _started, _lock_fh
     if _started:
         return
-    if os.environ.get("YLEEX_WORKER", "1") == "0":
+    if not worker_enabled():
+        print("worker: off (cache only, no RSS / no new LLM calls)", flush=True)
         return
     LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
     _lock_fh = open(LOCK_PATH, "w")

@@ -25,6 +25,9 @@
     <a href="{{ rss_url }}" target="_blank" rel="noopener">Ylen RSS ↗</a>
     <a href="https://yle.fi/uutiset" target="_blank" rel="noopener">Yle.fi ↗</a>
   </nav>
+  {% if cache_only %}
+  <div class="banner">Välimuistitila: näytetään vain tietokanta, uusia uutisia tai tehtäviä ei haeta.</div>
+  {% endif %}
   {% if not has_api_key %}
   <div class="banner">Lisää <code>OPENAI_API_KEY</code> tiedostoon <code>secrets.env</code> — ilman avainta tehtäviä ei voi luoda.</div>
   {% endif %}

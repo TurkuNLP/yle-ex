@@ -25,8 +25,12 @@
 </article>
 
 <div class="ex-toolbar">
+  {% if cache_only %}
+  <p>Välimuistitila: näytetään tallennetut tehtävät.</p>
+  {% else %}
   <p>Yhteinen välimuisti. <strong>Luo uudelleen</strong> tekee vain sinulle uuden version eikä korvaa välimuistia.</p>
   <button class="btn btn-ghost" id="regen-all" type="button">Luo kaikki uudelleen</button>
+  {% endif %}
 </div>
 
 <div class="ex-nav" id="ex-nav">
@@ -47,7 +51,9 @@
       </div>
       <div class="ex-actions">
         <button class="btn btn-ghost btn-sm toggle-answers" type="button">Piilota vastaukset</button>
+        {% if not cache_only %}
         <button class="btn btn-ghost btn-sm regen" type="button" data-id="{{ ex.id }}">Luo uudelleen</button>
+        {% endif %}
       </div>
     </header>
     <div class="ex-body">
